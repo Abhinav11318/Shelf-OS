@@ -1,0 +1,26 @@
+{
+  "name": "shelfos-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Operator scripts: migrations, safe seed, private user provisioning, backups",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "migrate": "tsx migrate.ts",
+    "seed": "tsx seed.ts",
+    "provision": "tsx provision-users.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0",
+    "postgres": "4.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3"
+  }
+}

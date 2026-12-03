@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.angular/
+coverage/
+playwright-report/
+test-results/
+.vercel/
+.env
+.env.*
+!.env.example
+backups/
+*.dump.enc
+*.log
+.DS_Store
