@@ -1,7 +1,7 @@
 // Vercel entrypoint: Vercel detects an Express app exported as default from src/index.ts
 // and runs it as a single Vercel Function. The pool is module-scoped so warm
 // invocations reuse connections (PRD §5).
-import { createApp } from './app.js';
+import { createApp } from './create-app.js';
 import { getConfig } from './config.js';
 import { getPool } from './db.js';
 

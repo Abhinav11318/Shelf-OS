@@ -2,7 +2,7 @@ import express from 'express';
 import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT } from 'jose';
 import request from 'supertest';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { createApp } from '../src/app.js';
+import { createApp } from '../src/create-app.js';
 import { RejectDemoHeaders, SupabaseJwtAdapter } from '../src/auth/identity.js';
 import { loadConfig } from '../src/config.js';
 import { admin, cfg, LIBRARIAN_ID, MEMBER_BEN_ID, MEMBER_CHLOE_ID, sql, useFreshDb } from './helpers.js';

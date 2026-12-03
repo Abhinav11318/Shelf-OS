@@ -1,5 +1,5 @@
 // Local/long-running entrypoint: `npm run dev` or `npm start`.
-import { createApp } from './app.js';
+import { createApp } from './create-app.js';
 import { getConfig } from './config.js';
 import { closePool, getPool } from './db.js';
 

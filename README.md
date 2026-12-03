@@ -19,7 +19,7 @@ catalogue and manage every active loan. Every lending rule is enforced on the se
 
 ```
 frontend/   Angular app (features: auth, member, librarian, books; core: api/auth/guards)
-backend/    Express app (src/index.ts = Vercel entry, src/server.ts = local), routes, services, repositories, tests
+backend/    Express app (src/index.ts = Vercel entry, src/dev-server.ts = local), routes, services, repositories, tests
 supabase/   migrations/ — versioned SQL, applied in order by scripts/migrate.ts
 scripts/    migrate, idempotent fictional seed, private user provisioning, encrypted backup/restore
 docs/       architecture.md, api.md, deployment.md, decisions.md (PRD traceability + open owner decisions)
