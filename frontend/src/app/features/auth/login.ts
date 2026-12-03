@@ -7,6 +7,10 @@ import { Icon } from '../../shared/icon';
 
 const RESEND_SECONDS = 60;
 
+// Supabase sends 6- to 8-digit email codes depending on the project's OTP length setting.
+const OTP_MIN = 6;
+const OTP_MAX = 8;
+
 @Component({
   selector: 'app-login',
   imports: [FormsModule, Icon],
@@ -18,7 +22,7 @@ const RESEND_SECONDS = 60;
 
         @if (step() === 'email') {
           <h1 id="login-title">Sign in</h1>
-          <p class="muted">Enter the email address your library registered. We'll send you a 6-digit code.</p>
+          <p class="muted">Enter the email address your library registered. We'll email you a sign-in code.</p>
           @if (expired()) { <div class="alert alert--info" role="status"><app-icon name="info" [size]="16" />Your session ended. Please sign in again.</div> }
           @if (!auth.demoMode && !auth.supabaseConfigured) {
             <div class="alert alert--warning" role="status"><app-icon name="alert" [size]="16" />Email sign-in is not configured for this environment.</div>
@@ -35,16 +39,16 @@ const RESEND_SECONDS = 60;
           </form>
         } @else {
           <h1 id="login-title">Check your email</h1>
-          <p class="muted">If <strong>{{ email }}</strong> is registered, a 6-digit code is on its way. It expires in 10 minutes.</p>
+          <p class="muted">If <strong>{{ email }}</strong> is registered, a sign-in code is on its way. Check your inbox (and spam) and enter it below.</p>
           <form (ngSubmit)="verify()" class="form" novalidate>
             <div class="field">
-              <label for="code">6-digit code</label>
+              <label for="code">Sign-in code</label>
               <input #codeInput id="code" name="code" class="input code" type="text" inputmode="numeric" autocomplete="one-time-code"
-                     maxlength="6" pattern="[0-9]{6}" required [ngModel]="code()" (ngModelChange)="onCode($event)" (paste)="onPaste($event)"
+                     maxlength="8" pattern="[0-9]{6,8}" required [ngModel]="code()" (ngModelChange)="onCode($event)" (paste)="onPaste($event)"
                      [attr.aria-invalid]="!!error()" [attr.aria-describedby]="error() ? 'login-error' : 'code-hint'" />
-              <span id="code-hint" class="muted small">You can paste the whole code.</span>
+              <span id="code-hint" class="muted small">Paste or type the code from the email. It signs you in automatically.</span>
             </div>
-            <button class="btn btn--block" type="submit" [disabled]="busy() || code().length !== 6">
+            <button class="btn btn--block" type="submit" [disabled]="busy() || !codeComplete()">
               @if (busy()) { <span class="spinner sm" aria-hidden="true"></span> } Verify and sign in
             </button>
           </form>
@@ -146,21 +150,27 @@ export class Login implements OnInit {
   }
 
   protected onCode(value: string): void {
-    this.code.set((value ?? '').replace(/\D/g, '').slice(0, 6));
+    this.code.set((value ?? '').replace(/\D/g, '').slice(0, OTP_MAX));
+    if (this.code().length === OTP_MAX) void this.verify();
+  }
+
+  protected codeComplete(): boolean {
+    const n = this.code().length;
+    return n >= OTP_MIN && n <= OTP_MAX;
   }
 
   protected onPaste(e: ClipboardEvent): void {
     const text = e.clipboardData?.getData('text') ?? '';
-    const digits = text.replace(/\D/g, '').slice(0, 6);
+    const digits = text.replace(/\D/g, '').slice(0, OTP_MAX);
     if (digits) {
       e.preventDefault();
       this.code.set(digits);
-      if (digits.length === 6) void this.verify();
+      if (digits.length >= OTP_MIN) void this.verify();
     }
   }
 
   protected async verify(): Promise<void> {
-    if (this.busy() || this.code().length !== 6) return;
+    if (this.busy() || !this.codeComplete()) return;
     this.busy.set(true);
     this.error.set(null);
     try {

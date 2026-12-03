@@ -2,7 +2,7 @@
 
 ```
 Browser (Angular SPA, Vercel project "frontend")
-  ├─► Supabase Auth  ── send / verify 6-digit email code ──►  SMTP provider (e.g. Brevo) ──► user inbox
+  ├─► Supabase Auth  ── send / verify 6–8 digit email code ──►  SMTP provider (e.g. Brevo) ──► user inbox
   │       └─ session (access + refresh token, renewed by the Supabase JS SDK)
   └─► Express REST API (Vercel project "backend", one Vercel Function)
           Authorization: Bearer <access token>

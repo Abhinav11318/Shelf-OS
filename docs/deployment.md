@@ -27,7 +27,7 @@ upgrade or paid service without the owner's approval. Free tiers carry no uptime
    ```
    On Supabase's pooler the user name is `shelfos_app.<project-ref>`.
 4. **Auth settings** (Dashboard → Authentication):
-   - Sign In / Providers → Email: enabled; **Allow new users to sign up: OFF**; email OTP length 6; **OTP expiry 600 s** (10 min).
+   - Sign In / Providers → Email: enabled; **Allow new users to sign up: OFF**; email OTP length 6 (the app accepts 6–8 digits); **OTP expiry 600 s** (10 min).
    - Rate limits: keep provider defaults or stricter; resend interval ≥ 60 s.
    - Emails → SMTP Settings: enable custom SMTP (host, port, user, password, verified sender).
    - Emails → Templates → *Magic Link*: show the code, e.g. `Your ShelfOS code is {{ .Token }}. It expires in 10 minutes.` (no link needed).
