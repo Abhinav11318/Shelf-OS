@@ -7,15 +7,15 @@ import { ApiError, ApiService, toApiError } from '../../core/api.service';
 import type { Book, Page } from '../../core/models';
 import { NotifyService } from '../../core/notify.service';
 import { Icon } from '../../shared/icon';
-import { ConfirmDialog, Pager, StateBlock, StatusPill } from '../../shared/ui';
+import { BookCover, ConfirmDialog, Pager, StateBlock, StatusPill } from '../../shared/ui';
 import { BookForm } from '../books/book-form';
 
 interface Query { q: string; availability: string; page: number }
 
-/** Librarian catalogue: searchable table, create/edit side panel, stock and archive controls. */
+/** Librarian catalogue: searchable cover grid, create/edit side panel, stock and archive controls. */
 @Component({
   selector: 'app-manage-books',
-  imports: [FormsModule, RouterLink, Icon, StatusPill, StateBlock, Pager, BookForm, ConfirmDialog],
+  imports: [FormsModule, RouterLink, Icon, BookCover, StatusPill, StateBlock, Pager, BookForm, ConfirmDialog],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -46,36 +46,34 @@ interface Query { q: string; availability: string; page: number }
       } @else if (result()!.data.length === 0) {
         <app-state title="No books found" text="Adjust the search or add a new book." icon="library" />
       } @else {
-        <div class="panel" [class.dim]="loading()">
-          <table class="table table--stack">
-            <caption class="sr-only">Catalogue books</caption>
-            <thead><tr>
-              <th scope="col">Title</th><th scope="col">Author</th><th scope="col" class="num">Copies</th>
-              <th scope="col" class="num">On loan</th><th scope="col" class="num">Available</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th>
-            </tr></thead>
-            <tbody>
-              @for (b of result()!.data; track b.id) {
-                <tr>
-                  <td data-label="Title"><a class="row-title" [routerLink]="['/catalogue', b.id]">{{ b.title }}</a></td>
-                  <td data-label="Author">{{ b.author }}</td>
-                  <td data-label="Copies" class="num">{{ b.totalCopies }}</td>
-                  <td data-label="On loan" class="num">{{ b.activeLoans }}</td>
-                  <td data-label="Available" class="num">{{ b.availableCopies }}</td>
-                  <td data-label="Status"><app-status [status]="b.status" /></td>
-                  <td data-label="Actions" class="actions">
-                    <button type="button" class="btn btn--ghost btn--sm" (click)="form().open(b)" [attr.aria-label]="'Edit ' + b.title"><app-icon name="pencil" [size]="16" />Edit</button>
-                    @if (b.status !== 'ARCHIVED') {
-                      <button type="button" class="btn btn--ghost btn--sm" [disabled]="b.activeLoans > 0 || busy()" (click)="askArchive(b)"
-                              [attr.aria-label]="'Archive ' + b.title" [attr.title]="b.activeLoans > 0 ? 'Cannot archive while copies are on loan' : null">
-                        <app-icon name="archive" [size]="16" />Archive
-                      </button>
-                    }
-                  </td>
-                </tr>
-              }
-            </tbody>
-          </table>
-        </div>
+        <ul class="bgrid" [class.dim]="loading()">
+          @for (b of result()!.data; track b.id) {
+            <li class="bcard glass fade-in">
+              <a class="bcard__cover" [routerLink]="['/catalogue', b.id]" tabindex="-1" aria-hidden="true">
+                <app-cover [src]="b.coverUrl" [title]="b.title" />
+                <span class="bcard__status"><app-status [status]="b.status" /></span>
+              </a>
+              <div class="bcard__body">
+                <a class="bcard__title" [routerLink]="['/catalogue', b.id]">{{ b.title }}</a>
+                <span class="muted small">{{ b.author }}</span>
+                <dl class="bcard__stats">
+                  <div><dt>Copies</dt><dd class="tabular">{{ b.totalCopies }}</dd></div>
+                  <div><dt>On loan</dt><dd class="tabular">{{ b.activeLoans }}</dd></div>
+                  <div><dt>Available</dt><dd class="tabular">{{ b.availableCopies }}</dd></div>
+                </dl>
+                <div class="bcard__actions">
+                  <button type="button" class="btn btn--secondary btn--sm" (click)="form().open(b)" [attr.aria-label]="'Edit ' + b.title"><app-icon name="pencil" [size]="15" />Edit</button>
+                  @if (b.status !== 'ARCHIVED') {
+                    <button type="button" class="btn btn--ghost btn--sm" [disabled]="b.activeLoans > 0 || busy()" (click)="askArchive(b)"
+                            [attr.aria-label]="'Archive ' + b.title" [attr.title]="b.activeLoans > 0 ? 'Cannot archive while copies are on loan' : null">
+                      <app-icon name="archive" [size]="15" />Archive
+                    </button>
+                  }
+                </div>
+              </div>
+            </li>
+          }
+        </ul>
         <app-pager [page]="result()!.page" [limit]="result()!.limit" [total]="result()!.total" (go)="update({ page: $event })" />
       }
     </div>
@@ -85,9 +83,22 @@ interface Query { q: string; availability: string; page: number }
   `,
   styles: `
     .auto { width: auto; }
-    .actions { white-space: nowrap; text-align: right; }
-    .dim { opacity: 0.6; }
-    @media (max-width: 767px) { .actions { justify-content: flex-start !important; } .actions::before { display: none; } }
+    .dim { opacity: 0.6; transition: opacity var(--t-fast); }
+    .bgrid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+    .bcard { display: grid; grid-template-rows: auto 1fr; padding: 12px; gap: 12px; transition: transform var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast); }
+    .bcard:hover { transform: translateY(-3px); border-color: rgba(196,181,253,0.35); box-shadow: 0 18px 40px rgba(76, 29, 149, 0.45); }
+    .bcard__cover { position: relative; display: block; }
+    .bcard__status { position: absolute; left: 8px; top: 8px; }
+    .bcard__status .pill { backdrop-filter: blur(10px); background: rgba(13,8,32,0.7); }
+    .bcard__body { display: grid; gap: 4px; align-content: start; }
+    .bcard__title { color: var(--c-ink); font-weight: 600; line-height: 1.3; }
+    .bcard__title:hover { color: #e9d5ff; text-decoration: none; }
+    .bcard__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 4px; }
+    .bcard__stats div { background: rgba(255,255,255,0.05); border: 1px solid var(--c-border); border-radius: 8px; padding: 6px; text-align: center; }
+    .bcard__stats dt { font-size: 11px; color: var(--c-muted); }
+    .bcard__stats dd { margin: 0; font-weight: 700; font-size: 15px; }
+    .bcard__actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    @media (max-width: 480px) { .bgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bcard__stats dt { font-size: 10px; } }
   `
 })
 export class ManageBooks implements OnInit {

@@ -44,7 +44,7 @@ const LIBRARIAN_NAV: NavItem[] = [
           </ul>
         </nav>
         <div class="nav__foot">
-          <span class="pill pill--neutral">{{ auth.role() === 'librarian' ? 'Librarian' : 'Member' }}</span>
+          <span class="pill pill--info">Signed in as {{ auth.role() === 'librarian' ? 'Librarian' : 'Member' }}</span>
           @if (auth.demoMode) { <span class="pill pill--warning">Demo mode</span> }
         </div>
       </aside>
@@ -64,39 +64,40 @@ const LIBRARIAN_NAV: NavItem[] = [
             <app-icon name="log-out" [size]="16" /><span class="hide-sm">Sign out</span>
           </button>
         </header>
-        <main id="main" tabindex="-1" class="content"><router-outlet /></main>
+        <main id="main" tabindex="-1" class="content fade-in"><router-outlet /></main>
       </div>
     </div>
   `,
   styles: `
-    .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--c-surface); padding: 8px 12px; border-radius: 8px; }
+    .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--c-surface-solid); padding: 8px 12px; border-radius: 8px; }
     .skip:focus { left: 8px; }
     .shell { display: grid; grid-template-columns: var(--nav-w) minmax(0, 1fr); min-height: 100vh; }
     .nav { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: var(--s3);
-      background: var(--c-surface); border-right: 1px solid var(--c-border); padding: var(--s3) 12px; }
+      background: rgba(20, 12, 44, 0.55); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border-right: 1px solid var(--c-border); padding: var(--s3) 12px; }
     .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 8px; }
-    .brand__mark { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--c-primary); color: #fff; }
-    .brand__name { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
+    .brand__mark { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--grad-primary); color: #fff; box-shadow: 0 6px 18px rgba(168,85,247,0.45); }
+    .brand__name { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
     ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-    nav a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 8px; color: var(--c-muted); font-weight: 500;
+    nav a { position: relative; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 10px; color: var(--c-muted); font-weight: 500;
       transition: background var(--t-fast), color var(--t-fast); }
-    nav a:hover { background: var(--c-canvas); color: var(--c-ink); text-decoration: none; }
-    nav a.active { background: var(--c-selected); color: var(--c-primary-ink); font-weight: 600; }
+    nav a:hover { background: rgba(255,255,255,0.06); color: var(--c-ink); text-decoration: none; }
+    nav a.active { background: linear-gradient(90deg, rgba(139,92,246,0.32), rgba(236,72,153,0.12)); color: #fff; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(196,181,253,0.25); }
+    nav a.active::before { content: ''; position: absolute; left: -12px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: var(--grad-primary); }
     .nav__foot { margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; padding: 0 8px; }
     .main-col { min-width: 0; display: flex; flex-direction: column; }
     .header { position: sticky; top: 0; z-index: 5; height: var(--header-h); display: flex; align-items: center; gap: var(--s2);
-      padding: 0 var(--s4); background: rgba(255,255,255,0.92); border-bottom: 1px solid var(--c-border); }
+      padding: 0 var(--s4); background: rgba(13, 8, 32, 0.55); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border-bottom: 1px solid var(--c-border); }
     .header__spacer { flex: 1; }
     .menu-btn { display: none; }
     .user { display: flex; align-items: center; gap: 8px; }
-    .avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--c-selected); color: var(--c-primary-ink); font-weight: 600; font-size: 12px; }
+    .avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--grad-primary); color: #fff; font-weight: 700; font-size: 12px; }
     .content { padding: var(--s4); max-width: 1280px; width: 100%; margin: 0 auto; outline: none; }
     .scrim { display: none; }
     @media (max-width: 900px) {
       .shell { grid-template-columns: minmax(0, 1fr); }
-      .nav { position: fixed; z-index: 20; left: 0; top: 0; width: 260px; transform: translateX(-100%); transition: transform 160ms ease; box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+      .nav { position: fixed; z-index: 20; left: 0; top: 0; width: 260px; transform: translateX(-100%); transition: transform 160ms ease; box-shadow: 0 8px 24px rgba(0,0,0,0.4); background: rgba(20, 12, 44, 0.92); }
       .shell--open .nav { transform: none; }
-      .scrim { display: block; position: fixed; inset: 0; z-index: 15; background: rgba(24,39,51,0.3); border: 0; }
+      .scrim { display: block; position: fixed; inset: 0; z-index: 15; background: rgba(8,4,24,0.5); backdrop-filter: blur(4px); border: 0; }
       .menu-btn { display: inline-flex; }
       .header { padding: 0 var(--s3); }
       .content { padding: var(--s3); }

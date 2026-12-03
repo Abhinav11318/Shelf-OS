@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1f4a"/><stop offset="1" stop-color="#0b0618"/></linearGradient>
+<radialGradient id="r" cx=".8" cy=".1" r=".9"><stop offset="0" stop-color="#5eead4" stop-opacity=".35"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="600" fill="url(#g)"/><rect width="400" height="600" fill="url(#r)"/>
+<path d="M0 170 C100 130 300 210 400 170" stroke="#5eead4" stroke-width="3" fill="none" opacity="0.5"/><path d="M0 210 C100 170 300 250 400 210" stroke="#5eead4" stroke-width="6" fill="none" opacity="0.4"/><path d="M0 250 C100 210 300 290 400 250" stroke="#5eead4" stroke-width="10" fill="none" opacity="0.35"/><path d="M0 290 C100 250 300 330 400 290" stroke="#5eead4" stroke-width="14" fill="none" opacity="0.3"/><path d="M0 330 C100 290 300 370 400 330" stroke="#5eead4" stroke-width="20" fill="none" opacity="0.25"/>
+<rect x="0" y="0" width="14" height="600" fill="#000" opacity=".25"/>
+<text y="450" font-family="Georgia,'Times New Roman',serif" font-size="34" font-weight="700" fill="#fff"><tspan x="32" dy="0">Field Notes on</tspan><tspan x="32" dy="38">Quiet Rivers</tspan></text>
+<rect x="32" y="540" width="40" height="3" fill="#5eead4"/>
+<text x="32" y="572" font-family="Helvetica,Arial,sans-serif" font-size="17" letter-spacing="2" fill="#fff" opacity=".8">HANA SATO</text>
+</svg>

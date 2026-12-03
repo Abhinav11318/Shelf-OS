@@ -7,6 +7,14 @@ import type { Me } from './models';
 
 const DEMO_KEY = 'shelfos.demoUserId';
 
+let lockChain: Promise<unknown> = Promise.resolve();
+/** Serializes auth operations inside this page without the Navigator Locks API. */
+function inPageLock<R>(_name: string, _acquireTimeout: number, fn: () => Promise<R>): Promise<R> {
+  const run = lockChain.then(fn, fn);
+  lockChain = run.catch(() => undefined);
+  return run;
+}
+
 /**
  * Session state. Production: Supabase passwordless email OTP (SDK handles session renewal
  * and logout; no custom token handling). Local demo mode: a seeded fake user id chosen from
@@ -35,7 +43,13 @@ export class AuthService {
         throw new ApiError(503, 'AUTH_NOT_CONFIGURED', 'Sign-in is not configured for this environment.');
       }
       this.supabase = createClient(environment.supabaseUrl, environment.supabasePublishableKey, {
-        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+        auth: {
+          persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
+          // The default cross-tab Navigator lock can stall every getSession() call for
+          // seconds (it waits on a lock timeout), which made each save feel stuck. A single
+          // in-page queue keeps token refreshes serialized without that wait.
+          lock: inPageLock
+        }
       });
       this.supabase.auth.onAuthStateChange((event) => {
         if (event === 'SIGNED_OUT') {

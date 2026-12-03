@@ -44,13 +44,13 @@ try {
 
     for (const book of BOOKS) {
       await tx`
-        insert into shelfos.books (id, title, author, description, category, total_copies, shelf_location, published_year)
+        insert into shelfos.books (id, title, author, description, category, total_copies, shelf_location, published_year, cover_url)
         values (${book.id}, ${book.title}, ${book.author}, ${book.description}, ${book.category},
-                ${book.total_copies}, ${book.shelf_location}, ${book.published_year})
+                ${book.total_copies}, ${book.shelf_location}, ${book.published_year}, ${'/covers/book-' + book.id.slice(-2) + '.svg'})
         on conflict (id) do update set
           title = excluded.title, author = excluded.author, description = excluded.description,
           category = excluded.category, shelf_location = excluded.shelf_location,
-          published_year = excluded.published_year,
+          published_year = excluded.published_year, cover_url = coalesce(shelfos.books.cover_url, excluded.cover_url),
           total_copies = greatest(excluded.total_copies,
             (select count(*) from shelfos.loans l where l.book_id = excluded.id and l.returned_at is null))`;
     }

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1a10"/><stop offset="1" stop-color="#0b0618"/></linearGradient>
+<radialGradient id="r" cx=".8" cy=".1" r=".9"><stop offset="0" stop-color="#d6a46b" stop-opacity=".35"/><stop offset="1" stop-color="#d6a46b" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="600" fill="url(#g)"/><rect width="400" height="600" fill="url(#r)"/>
+<ellipse cx="200" cy="260" rx="20" ry="16.0" fill="none" stroke="#d6a46b" stroke-width="3" opacity="0.6499999999999999"/><ellipse cx="200" cy="260" rx="42" ry="33.6" fill="none" stroke="#d6a46b" stroke-width="3" opacity="0.595"/><ellipse cx="200" cy="260" rx="64" ry="51.2" fill="none" stroke="#d6a46b" stroke-width="3" opacity="0.5399999999999999"/><ellipse cx="200" cy="260" rx="86" ry="68.8" fill="none" stroke="#d6a46b" stroke-width="3" opacity="0.485"/><ellipse cx="200" cy="260" rx="108" ry="86.4" fill="none" stroke="#d6a46b" stroke-width="3" opacity="0.42999999999999994"/><ellipse cx="200" cy="260" rx="130" ry="104.0" fill="none" stroke="#d6a46b" stroke-width="3" opacity="0.37499999999999994"/><ellipse cx="200" cy="260" rx="152" ry="121.60000000000001" fill="none" stroke="#d6a46b" stroke-width="3" opacity="0.31999999999999995"/><ellipse cx="200" cy="260" rx="174" ry="139.20000000000002" fill="none" stroke="#d6a46b" stroke-width="3" opacity="0.26499999999999996"/>
+<rect x="0" y="0" width="14" height="600" fill="#000" opacity=".25"/>
+<text y="450" font-family="Georgia,'Times New Roman',serif" font-size="34" font-weight="700" fill="#fff"><tspan x="32" dy="0">Letters to a</tspan><tspan x="32" dy="38">Young Woodworker</tspan></text>
+<rect x="32" y="540" width="40" height="3" fill="#d6a46b"/>
+<text x="32" y="572" font-family="Helvetica,Arial,sans-serif" font-size="17" letter-spacing="2" fill="#fff" opacity=".8">GRETA LIND</text>
+</svg>

@@ -74,7 +74,7 @@ export function patchBookBody(coverAllowed: (url: string) => boolean) {
 
 export function makeCoverValidator(allowedHosts: string[]) {
   return (url: string): boolean => {
-    if (/^\/covers\/[A-Za-z0-9._-]+\.(webp|avif|jpg|jpeg|png)$/.test(url)) return true;
+    if (/^\/covers\/[A-Za-z0-9._-]+\.(webp|avif|jpg|jpeg|png|svg)$/.test(url)) return true;
     try {
       const u = new URL(url);
       return u.protocol === 'https:' && allowedHosts.includes(u.hostname) && !u.username && !u.password;

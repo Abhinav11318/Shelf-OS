@@ -45,11 +45,13 @@ export class StatusPill {
     }
   `,
   styles: `
-    :host { display: block; container-type: inline-size; aspect-ratio: 2 / 3; border-radius: 8px; overflow: hidden; background: var(--c-canvas); border: 1px solid var(--c-border); }
+    :host { display: block; container-type: inline-size; aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden; background: #1a1236; border: 1px solid var(--c-border); box-shadow: 0 12px 28px rgba(5,2,20,0.55); }
     img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .cover-fallback { width: 100%; height: 100%; display: grid; place-items: center;
-      background: linear-gradient(160deg, hsl(var(--hue) 35% 94%), hsl(var(--hue) 30% 86%)); color: hsl(var(--hue) 30% 30%); }
-    span { font-weight: 600; font-size: clamp(11px, 22cqw, 36px); letter-spacing: 0.04em; }
+    .cover-fallback { position: relative; width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden;
+      background: radial-gradient(circle at 80% 10%, hsl(var(--hue) 90% 70% / 0.55), transparent 55%), linear-gradient(160deg, hsl(calc(var(--hue) + 250) 60% 28%), #0b0618); color: #fff; }
+    .cover-fallback::before { content: ''; position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; border: 2px solid hsl(var(--hue) 90% 75% / 0.5); top: 18%; }
+    .cover-fallback::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6%; background: rgba(0,0,0,0.25); }
+    span { position: relative; font-family: Georgia, serif; font-weight: 700; font-size: clamp(11px, 24cqw, 40px); letter-spacing: 0.04em; text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
   `
 })
 export class BookCover {
@@ -70,7 +72,7 @@ export class BookCover {
   template: `
     <div class="state" [class.state--error]="kind() === 'error'" [attr.role]="kind() === 'error' ? 'alert' : 'status'">
       @if (kind() === 'loading') {
-        <span class="spinner" aria-hidden="true"></span><span>{{ title() || 'Loading…' }}</span>
+        <span class="loader" aria-hidden="true"></span><span>{{ title() || 'Loading…' }}</span>
       } @else {
         <app-icon [name]="kind() === 'error' ? 'alert' : icon()" [size]="28" />
         <p class="state__title">{{ title() }}</p>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b1607"/><stop offset="1" stop-color="#0b0618"/></linearGradient>
+<radialGradient id="r" cx=".8" cy=".1" r=".9"><stop offset="0" stop-color="#fdba74" stop-opacity=".35"/><stop offset="1" stop-color="#fdba74" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="600" fill="url(#g)"/><rect width="400" height="600" fill="url(#r)"/>
+<ellipse cx="200" cy="280" rx="140" ry="85" fill="#fdba74" opacity=".75"/><path d="M110 250 Q140 230 160 260 M170 235 Q200 215 220 245 M230 240 Q260 220 280 252" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/><ellipse cx="200" cy="370" rx="160" ry="14" fill="#000" opacity=".25"/>
+<rect x="0" y="0" width="14" height="600" fill="#000" opacity=".25"/>
+<text y="450" font-family="Georgia,'Times New Roman',serif" font-size="34" font-weight="700" fill="#fff"><tspan x="32" dy="0">Weekend Bread</tspan></text>
+<rect x="32" y="540" width="40" height="3" fill="#fdba74"/>
+<text x="32" y="572" font-family="Helvetica,Arial,sans-serif" font-size="17" letter-spacing="2" fill="#fff" opacity=".8">LUCAS FERREIRA</text>
+</svg>

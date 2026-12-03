@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiError, ApiService } from '../../core/api.service';
 import { AuthService } from '../../core/auth.service';
+import { NotifyService } from '../../core/notify.service';
 import { Icon } from '../../shared/icon';
 
 const RESEND_SECONDS = 60;
@@ -17,12 +18,22 @@ const OTP_MAX = 8;
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="wrap">
-      <section class="card panel" aria-labelledby="login-title">
-        <div class="brand"><span class="mark" aria-hidden="true"><app-icon name="book-open" [size]="20" /></span>ShelfOS</div>
+      <section class="hero" aria-hidden="true">
+        <span class="hero__mark"><app-icon name="book-open" [size]="28" /></span>
+        <p class="hero__title grad-text">Your neighbourhood library, beautifully organised.</p>
+        <p class="hero__sub">Browse the shelves, borrow in a tap, and never miss a due date.</p>
+      </section>
+      <section class="card panel fade-in" aria-labelledby="login-title">
+        <div class="brand"><span class="mark" aria-hidden="true"><app-icon name="book-open" [size]="20" /></span><span class="grad-text">ShelfOS</span></div>
 
         @if (step() === 'email') {
           <h1 id="login-title">Sign in</h1>
-          <p class="muted">Enter the email address your library registered. We'll email you a sign-in code.</p>
+          <p class="muted">Enter the email your library registered. We'll email you a one-time sign-in code. No password needed.</p>
+          <div class="roles" role="note" aria-label="About roles">
+            <div class="role"><app-icon name="library" [size]="18" /><div><strong>Librarian</strong><span>Manage books, loans and returns</span></div></div>
+            <div class="role"><app-icon name="book-open" [size]="18" /><div><strong>Member</strong><span>Browse, borrow and track your loans</span></div></div>
+            <p class="roles__note"><app-icon name="info" [size]="14" />You don't pick a role. Everyone signs in the same way, and ShelfOS opens the right workspace for your account.</p>
+          </div>
           @if (expired()) { <div class="alert alert--info" role="status"><app-icon name="info" [size]="16" />Your session ended. Please sign in again.</div> }
           @if (!auth.demoMode && !auth.supabaseConfigured) {
             <div class="alert alert--warning" role="status"><app-icon name="alert" [size]="16" />Email sign-in is not configured for this environment.</div>
@@ -86,22 +97,35 @@ const OTP_MAX = 8;
     </main>
   `,
   styles: `
-    .wrap { min-height: 100vh; display: grid; place-items: center; padding: var(--s3); }
-    .card { width: min(400px, 100%); padding: var(--s5) var(--s4); display: grid; gap: var(--s3); }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
-    .mark { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: var(--c-primary); color: #fff; }
+    .wrap { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; gap: var(--s6); padding: var(--s5) clamp(16px, 6vw, 96px); max-width: 1200px; margin: 0 auto; }
+    .hero { display: grid; gap: var(--s3); }
+    .hero__mark { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; color: #fff; background: var(--grad-primary); box-shadow: 0 12px 36px rgba(168,85,247,0.55); }
+    .hero__title { font-size: clamp(28px, 4vw, 46px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+    .hero__sub { color: var(--c-muted); font-size: 16px; max-width: 420px; }
+    .card { width: 100%; padding: var(--s5) var(--s4); display: grid; gap: var(--s3); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
+    .mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--grad-primary); color: #fff; box-shadow: 0 6px 18px rgba(168,85,247,0.45); }
+    .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .role { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--c-border); color: #d8c8ff; }
+    .role div { display: grid; gap: 2px; }
+    .role strong { color: var(--c-ink); font-size: 13px; }
+    .role span { color: var(--c-muted); font-size: 12px; line-height: 1.35; }
+    .roles__note { grid-column: 1 / -1; display: flex; gap: 6px; align-items: flex-start; font-size: 12.5px; color: var(--c-muted); }
+    .roles__note app-icon { margin-top: 2px; color: #c4b5fd; }
+    @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; } .hero { display: none; } .card { max-width: 440px; } }
     .form { display: grid; gap: var(--s3); }
     .code { font-size: 22px; letter-spacing: 0.4em; text-align: center; font-variant-numeric: tabular-nums; }
     .row { display: flex; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; }
     hr { border: 0; border-top: 1px solid var(--c-border); margin: var(--s2) 0; width: 100%; }
     .demo { display: grid; gap: var(--s2); }
     .h3 { font-size: 15px; }
-    .spinner.sm { width: 16px; height: 16px; border-width: 2px; border-color: rgba(255,255,255,0.4); border-top-color: #fff; }
+    .spinner.sm { width: 16px; height: 16px; }
   `
 })
 export class Login implements OnInit {
   protected readonly auth = inject(AuthService);
   private readonly api = inject(ApiService);
+  private readonly notify = inject(NotifyService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
@@ -176,6 +200,7 @@ export class Login implements OnInit {
     try {
       await this.auth.verifyCode(this.email, this.code());
       this.status.set('Signed in.');
+      this.notify.success(`Welcome, ${this.auth.me()?.displayName ?? ''}. You're signed in as ${this.auth.role() === 'librarian' ? 'a librarian' : 'a member'}.`);
       await this.router.navigateByUrl(this.auth.homeRoute());
     } catch (err) {
       const e = err as ApiError;

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14301f"/><stop offset="1" stop-color="#0b0618"/></linearGradient>
+<radialGradient id="r" cx=".8" cy=".1" r=".9"><stop offset="0" stop-color="#a3e635" stop-opacity=".35"/><stop offset="1" stop-color="#a3e635" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="600" fill="url(#g)"/><rect width="400" height="600" fill="url(#r)"/>
+<ellipse cx="130" cy="250" rx="22" ry="48" transform="rotate(-30 130 250)" fill="#a3e635" opacity=".5"/><ellipse cx="200" cy="220" rx="22" ry="48" transform="rotate(0 200 220)" fill="#a3e635" opacity=".5"/><ellipse cx="270" cy="250" rx="22" ry="48" transform="rotate(30 270 250)" fill="#a3e635" opacity=".5"/><ellipse cx="165" cy="310" rx="22" ry="48" transform="rotate(-55 165 310)" fill="#a3e635" opacity=".5"/><ellipse cx="235" cy="310" rx="22" ry="48" transform="rotate(55 235 310)" fill="#a3e635" opacity=".5"/><rect x="110" y="340" width="180" height="50" rx="10" fill="#fff" opacity=".25"/>
+<rect x="0" y="0" width="14" height="600" fill="#000" opacity=".25"/>
+<text y="430" font-family="Georgia,'Times New Roman',serif" font-size="34" font-weight="700" fill="#fff"><tspan x="32" dy="0">Practical</tspan><tspan x="32" dy="38">Patterns for</tspan><tspan x="32" dy="38">Tiny Gardens</tspan></text>
+<rect x="32" y="540" width="40" height="3" fill="#a3e635"/>
+<text x="32" y="572" font-family="Helvetica,Arial,sans-serif" font-size="17" letter-spacing="2" fill="#fff" opacity=".8">OWEN BLAKE</text>
+</svg>

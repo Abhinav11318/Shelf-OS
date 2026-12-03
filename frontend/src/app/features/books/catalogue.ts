@@ -89,11 +89,12 @@ interface Query { q: string; availability: string; page: number; view: 'grid' | 
     .auto { width: auto; }
     .seg { display: flex; gap: 2px; }
     .seg [aria-pressed='true'] { background: var(--c-selected); color: var(--c-primary-ink); }
-    .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-    .card { display: grid; gap: 4px; align-content: start; }
+    .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+    .card { display: grid; gap: 4px; align-content: start; padding: 10px; border-radius: var(--radius); background: var(--c-surface); border: 1px solid var(--c-border); backdrop-filter: var(--glass-blur); transition: transform var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast); }
+    .card:hover { transform: translateY(-3px); border-color: rgba(196,181,253,0.35); box-shadow: 0 18px 40px rgba(76, 29, 149, 0.45); }
     .card__link { display: grid; gap: 8px; color: var(--c-ink); }
     .card__link:hover { text-decoration: none; }
-    .card__link:hover .card__title { color: var(--c-primary); }
+    .card__link:hover .card__title { color: #e9d5ff; }
     .card__title { font-weight: 600; line-height: 1.3; }
     .card__meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 4px; }
     .line { height: 14px; margin-top: 8px; }
