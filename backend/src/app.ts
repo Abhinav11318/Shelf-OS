@@ -1,12 +1,21 @@
 import cors from 'cors';
 import express, { type Express } from 'express';
-import helmet from 'helmet';
+import * as helmetModule from 'helmet';
+import type { HelmetOptions } from 'helmet';
 import { createIdentityAdapter, type IdentityAdapter } from './auth/identity.js';
 import type { AppConfig } from './config.js';
 import type { Sql } from './db.js';
 import { AppError } from './errors.js';
 import { createLogger, errorHandler, requestContext } from './middleware/core.js';
 import { apiRouter } from './routes/api.js';
+
+// helmet ships separate ESM/CJS typings; Vercel's builder may resolve either, so take the
+// callable default whichever shape the module arrives in.
+type HelmetFn = (options?: Readonly<HelmetOptions>) => express.RequestHandler;
+const helmet: HelmetFn =
+  typeof (helmetModule as { default?: unknown }).default === 'function'
+    ? ((helmetModule as { default?: unknown }).default as HelmetFn)
+    : (helmetModule as unknown as HelmetFn);
 
 export interface AppDeps {
   cfg: AppConfig;
