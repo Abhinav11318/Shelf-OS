@@ -106,7 +106,14 @@ Production runs as two Vercel projects (frontend and backend) from this reposito
 for Postgres + Auth and a free SMTP provider for OTP email. The full runbook, environment variables,
 smoke tests, rollback and backup procedure are in [docs/deployment.md](docs/deployment.md).
 
-Release record (fill in at launch): production URL `—`, API URL `—`, release commit `—`.
+Release record:
+
+| | |
+| --- | --- |
+| Production app | https://shelfos-gilt.vercel.app (also https://shelfos-abhinav-ee7b.vercel.app) |
+| API | https://shelfos-api-abhinav-ee7b.vercel.app/api/v1 (Vercel project `shelfos-api`, region `bom1`) |
+| Database / Auth | Supabase project `jamhlwnjdexrpdawziko` (ap-south-1), transaction pooler `aws-0-ap-south-1.pooler.supabase.com:6543` |
+| First live commit | `c609ccc` (3 Dec 2026) |
 
 ## AI usage note
 
