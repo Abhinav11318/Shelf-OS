@@ -48,7 +48,15 @@
                 }
               ],
               "outputHashing": "all",
-              "subresourceIntegrity": true
+              "subresourceIntegrity": true,
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": true
+              }
             },
             "development": {
               "optimization": false,

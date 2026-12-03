@@ -25,14 +25,14 @@ const LIBRARIAN_NAV: NavItem[] = [
   imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <a class="skip" href="#main">Skip to main content</a>
+    <a class="skip" href="#main" (click)="skipToMain($event)">Skip to main content</a>
     <div class="shell" [class.shell--open]="navOpen()">
-      <aside class="nav" id="app-nav" aria-label="Main navigation">
+      <aside class="nav" id="app-nav">
         <div class="brand">
           <span class="brand__mark" aria-hidden="true"><app-icon name="book-open" [size]="18" /></span>
           <span class="brand__name">ShelfOS</span>
         </div>
-        <nav>
+        <nav aria-label="Main navigation">
           <ul>
             @for (item of nav(); track item.path) {
               <li>
@@ -111,6 +111,12 @@ export class Shell {
   protected readonly initials = computed(() =>
     (this.auth.me()?.displayName ?? '').split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase() ?? '').join('')
   );
+
+  /** With <base href="/">, a bare #main link would navigate to "/"; focus main directly. */
+  protected skipToMain(e: Event): void {
+    e.preventDefault();
+    document.getElementById('main')?.focus();
+  }
 
   constructor() {
     // Move focus to main content after navigation for screen-reader and keyboard users.

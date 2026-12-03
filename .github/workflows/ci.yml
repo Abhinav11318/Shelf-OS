@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+            scripts/package-lock.json
+
+      - name: Install
+        run: |
+          npm ci --prefix backend
+          npm ci --prefix frontend
+          npm ci --prefix scripts
+
+      - name: Create local databases and app role password
+        run: |
+          psql -h localhost -U postgres -c 'create database shelfos_dev' -c 'create database shelfos_test'
+          for db in shelfos_test shelfos_dev; do
+            DATABASE_URL=postgres://postgres:postgres@localhost:5432/$db npm run --prefix scripts migrate
+          done
+          psql -h localhost -U postgres -c "alter role shelfos_app with login password 'shelfos_app_local'"
+
+      - name: Migrations are repeat-safe
+        run: DATABASE_URL=postgres://postgres:postgres@localhost:5432/shelfos_test npm run --prefix scripts migrate
+
+      - name: Seed is repeat-safe and refuses production
+        run: |
+          export DATABASE_URL=postgres://postgres:postgres@localhost:5432/shelfos_dev
+          npm run --prefix scripts seed
+          npm run --prefix scripts seed
+          if APP_ENV=production npm run --prefix scripts seed; then echo "seed must refuse production" && exit 1; fi
+
+      - name: Backend lint, typecheck, tests (real Postgres transactions)
+        working-directory: backend
+        run: |
+          npm run lint
+          npm run typecheck
+          npm test
+
+      - name: Scripts typecheck
+        run: npm run --prefix scripts typecheck
+
+      - name: Frontend unit tests and production build budget
+        working-directory: frontend
+        run: |
+          npm test
+          npm run build:check
+
+      - name: Install Playwright browser
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        working-directory: frontend
+        run: npm run e2e
+
+      - name: Secrets scan (no service keys or private env files committed)
+        run: |
+          if git ls-files | grep -E '(^|/)\.env$|\.env\.(local|production)$'; then echo "env file committed" && exit 1; fi
+          if git grep -nE 'service_role|sb_secret_[A-Za-z0-9]{8,}|-----BEGIN (RSA |EC )?PRIVATE KEY' -- ':!*.md' ':!.github/**' ':!frontend/scripts/set-env.mjs'; then
+            echo "possible secret committed" && exit 1
+          fi
